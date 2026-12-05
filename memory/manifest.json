@@ -9,8 +9,8 @@
   },
   "files": {
     "_monitor_engine.pyd": {
-      "size": 10744832,
-      "sha256": "4ca7956e178fe882e321d8fa7dad74b052b65553bfdf153c47adc2d989a96f17"
+      "size": 10752512,
+      "sha256": "102a5042fe1bd147c055c1855cfc4be1213c3dc3ac7862b8b6b57f2931a15f6d"
     },
     "build_layouts.json": {
       "size": 21823,
@@ -42,8 +42,8 @@
     },
     "_cube_tpm.pyd": {
       "size": 1220096,
-      "sha256": "97908818000a6123f72d71f1d69cf404c9e15c3794d87df4dca510bb9844d4f9"
+      "sha256": "5a32b4314bd90f92bc0a60b7c8cdbb6005ced82cc95481f913a8453f96d92c93"
     }
   },
-  "version": "2026.12.05.2"
+  "version": "2026.12.05.3"
 }
