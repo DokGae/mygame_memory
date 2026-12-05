@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "api": 1,
+  "built_for_program": "0.3.1",
+  "features": {
+    "monitor": 1,
+    "navigation": 1,
+    "cube_tpm": 1
+  },
+  "files": {
+    "_monitor_engine.pyd": {
+      "size": 10751488,
+      "sha256": "5e3c76026ec47fa23ee114fa78e4f595de1d183ac4e9b6fc66e2b98ff670082c"
+    },
+    "build_layouts.json": {
+      "size": 18663,
+      "sha256": "c33284d166c6d0ac3ffd8ba6ec44a11de754fde11e253c8176ef96b3285dbb11"
+    },
+    "source_inventory.json": {
+      "size": 70689,
+      "sha256": "2c0a7858ec67b388903b80dc1900475ccab74aebce48718ac7ca34e30d2c8248"
+    },
+    "python/ion_navigation/__init__.py": {
+      "size": 161,
+      "sha256": "c13fe612718c2847ebafa9e4d93ae3ca3df871a370991d7459f13d9d4c6ff52a"
+    },
+    "python/ion_navigation/diagnostics.py": {
+      "size": 3524,
+      "sha256": "28389f5007814eea5142de9f84a00b2627fb439959cc7292b79c231d26052519"
+    },
+    "python/ion_navigation/memory_client.py": {
+      "size": 5574,
+      "sha256": "d05834e2bd200b91ae52a92a496488c4424e62ce198cea24f172184b8cae788c"
+    },
+    "python/ion_navigation/memory_config.py": {
+      "size": 1931,
+      "sha256": "a4f20e52c9b89f7adbf9f5a65fafaff4ad10867f15034e390843adab56df01cc"
+    },
+    "python/ion_navigation/waypoint_player.py": {
+      "size": 4498,
+      "sha256": "eea5e23f8ce72ccce4858853d4f539ddceef33d5dbdfb52186491af4f5a95bb2"
+    },
+    "_cube_tpm.pyd": {
+      "size": 1216000,
+      "sha256": "340bc787cf321813dd02535bea08fb294e0d17e2dc7327bf2843a3776b759101"
+    }
+  },
+  "version": "2026.12.05.1"
+}
