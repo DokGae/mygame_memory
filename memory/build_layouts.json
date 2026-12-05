@@ -269,7 +269,19 @@
           "0x93223c0",
           "8b81380b00003b81640b0000"
         ]
-      ]
+      ],
+      "features": {
+        "charges": {
+          "signatures": [
+            [
+              "0x93223c0",
+              "8b81380b00003b81640b0000"
+            ]
+          ],
+          "vtables": [],
+          "charge_map_offset": "0xb30"
+        }
+      }
     },
     {
       "name": "2026-11-25-latest-0e7ab4",
@@ -298,7 +310,19 @@
           "0x9d6fc32",
           "488d0d4ff6a40644897598458bfe458b"
         ]
-      ]
+      ],
+      "features": {
+        "charges": {
+          "signatures": [
+            [
+              "0x9bcfff0",
+              "8b81380b00003b81640b0000"
+            ]
+          ],
+          "vtables": [],
+          "charge_map_offset": "0xb30"
+        }
+      }
     },
     {
       "name": "2026-11-25",
@@ -362,6 +386,98 @@
     },
     "layouts": [
       {
+        "name": "2026-12-04-d4ce3f",
+        "sha256": "d4ce3f9e0749bba8b05a3b032e99ed96d19d7b48e681a1279bbf97c676869198",
+        "base_layout": "2026-12-04-d4ce3f",
+        "controller_vtable": "0xddb6de0",
+        "camera_guard": {
+          "vtable": "0xddba250",
+          "owner_offset": "0x338"
+        },
+        "mount": {
+          "ride_mesh_offset": "0xe98",
+          "ride_mesh_vtable": "0xd8a9540",
+          "hidden_offset": "0x1aa",
+          "hidden_mask": 32,
+          "active_offset": "0x2d7c"
+        },
+        "module_vtables": [
+          [
+            "0xddb6de0",
+            [
+              "0x8245bb0",
+              "0x3d3b9b0",
+              "0x4112400",
+              "0x3e3e1d0"
+            ]
+          ],
+          [
+            "0xddba250",
+            [
+              "0x82455f0",
+              "0x3d3b9b0",
+              "0x4112400",
+              "0x3e3e1d0"
+            ]
+          ],
+          [
+            "0xd8a9540",
+            [
+              "0x7775820",
+              "0x3d3b9b0",
+              "0x4112400",
+              "0x3e3e1d0"
+            ]
+          ]
+        ],
+        "additional_signatures": [
+          [
+            "0x8245bb0",
+            "48895c2408574883ec208bfa488bd9e85c00000040f6c701744740f6c7047534"
+          ],
+          [
+            "0x4112400",
+            "48895c24104889742420574881ec70040000488b05e7201e0b4833c448898424"
+          ],
+          [
+            "0x3d3b9b0",
+            "c20000cccccccccccccccccccccccccc488bc4415441554881ecb80000004889"
+          ],
+          [
+            "0x3e3e1d0",
+            "488b4118488902488bc2c3cccccccccc40534883ec20488d056b21e608488bd9"
+          ],
+          [
+            "0x8245c2a",
+            "488d05af11b705488bd9488901488d055221b70548898138030000488d05bc672805488981d80300004881c1f0160000e8b1fcb1fb488d8bd0160000e8a5fcb1fb488d8bb0160000e899fcb1fb488d8b90160000e88dfcb1fb488d8b70160000e881fcb1fb488d8b50160000e875fcb1fb488d8b30160000e869fcb1fb488d8b10160000e85dfcb1fb488d8bf0150000e851fcb1fb488bbba01500004885ff7421488b0d561662074885c9750ce8646fb6fb488b0d45166207488b01488bd7ff5048488d8b700a0000e8f836a0fd488d8b60090000e80cfcb1fb80bb50090000007407c6835009000000488d05e500b705488bcb488903488d052000b7054889"
+          ],
+          [
+            "0x98e2cf3",
+            "488d05e6404d04488903488d8b700a00004889bb30090000488d057e504d044088bb500900004889bb600900004889bb6809000048c78370090000020000004889bb780900004889bb800900004889bb8809000048898338030000488d05b396be03488983d80300004889bb980900004088bba00900000f1005e7dfa1050f1183a8090000f20f100de8dfa105f20f118bb80900000f1005c9dfa1050f1183c0090000f20f100dcadfa105f20f118bd00900000f1005abdfa1050f1183d8090000f20f100dacdfa105f20f118be80900000f10058ddfa1050f1183f0090000f20f100d8edfa105f20f118b000a00000f10056fdfa1050f1183080a0000f20f10"
+          ],
+          [
+            "0x94959b8",
+            "488b81980e0000c3488b81c0030000"
+          ],
+          [
+            "0x9536b72",
+            "c6877c2d000001e8224ff7ff488b5c243884c07508488bcf"
+          ],
+          [
+            "0x6ad2a1e",
+            "f30f10bf701a0000488bcf0fb6c0c1e00a338780310000"
+          ]
+        ],
+        "verification": {
+          "structure": "live_pointers_reflection_and_code",
+          "state_transitions": "not_observed",
+          "evidence": [
+            "build/navigation-current-probe.json",
+            "build/navigation-current-names.json"
+          ]
+        }
+      },
+      {
         "name": "2026-12-02-dd8d2e",
         "sha256": "dd8d2e844dd0625518873acfeced999dab1315a65e1ff0cc7640431e4f82440a",
         "controller_vtable": "0xe1a4850",
@@ -372,12 +488,8 @@
           "hidden_mask": 32,
           "active_offset": "0x2d7c"
         },
-        "rvas": {
-          "0xfbea850": "0xf70eab0",
-          "0xfbea864": "0xf70eac4",
-          "0x102b5b10": "0xfda6de8"
-        },
-        "signatures": [
+        "base_layout": "2026-12-02-dd8d2e",
+        "additional_signatures": [
           [
             "0x424690e",
             "488b059b814c0b488b14c84b8d0c404c8d04caeb"
@@ -407,22 +519,8 @@
       {
         "name": "2026-11-25-latest-0e7ab4",
         "sha256": "0e7ab4c059ccda9f4ff8287ae59dd07e644fa7573ef91a0e569b84cb71d74cfe",
-        "rvas": {
-          "0xfbea850": "0x100eb8d0",
-          "0xfbea864": "0x100eb8e4",
-          "0x102b5b10": "0x107bf288",
-          "0xe401060": "0xe8a0cf0",
-          "0xe880f48": "0xed1d670",
-          "0xe887470": "0xed27520",
-          "0xe902f00": "0xeda34b8",
-          "0xe72fa00": "0xebd0400",
-          "0xe72ed60": "0xebd2a50",
-          "0x102b7440": "0x107c2590",
-          "0x10062970": "0x10566988",
-          "0x10158778": "0x1065e838",
-          "0x1026a600": "0x10770e40"
-        },
-        "signatures": [
+        "base_layout": "2026-11-25-latest-0e7ab4",
+        "additional_signatures": [
           [
             "0x9f8fc40",
             "48895c2408574883ec20"
@@ -436,22 +534,8 @@
       {
         "name": "2026-11-25",
         "sha256": "b08253fee796987a858a3a88c66d1bd21966eb86719050fd69975f9f2b5621a9",
-        "rvas": {
-          "0xfbea850": "0x100e58d0",
-          "0xfbea864": "0x100e58e4",
-          "0x102b5b10": "0x107b9288",
-          "0x102b7440": "0x107bc590",
-          "0x10062970": "0x10560988",
-          "0x10158778": "0x10658838",
-          "0x1026a600": "0x1076ae40",
-          "0xe401060": "0xe89a8f0",
-          "0xe880f48": "0xed17270",
-          "0xe887470": "0xed21120",
-          "0xe902f00": "0xed9d0b8",
-          "0xe72fa00": "0xebca000",
-          "0xe72ed60": "0xebcc650"
-        },
-        "signatures": [
+        "base_layout": "2026-11-25",
+        "additional_signatures": [
           [
             "0x9f8b310",
             "48895c2408574883ec20"
@@ -465,8 +549,8 @@
       {
         "name": "2026-11-22",
         "sha256": "c997a92eda3e4281a8fdd7a6a007b99da96d1869af52b5a657a36bc0ec8e7988",
-        "rvas": {},
-        "signatures": [
+        "base_layout": "2026-11-22",
+        "additional_signatures": [
           [
             "0x9befa60",
             "448b0d"
@@ -477,6 +561,7 @@
           ]
         ]
       }
-    ]
+    ],
+    "compatibility_policy": "code_signatures_and_validated_reads"
   }
 }

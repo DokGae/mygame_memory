@@ -4,6 +4,7 @@ from ctypes import wintypes as W
 import hashlib
 import pathlib
 import json
+import struct
 
 c, w = C, W
 
@@ -67,16 +68,22 @@ def discover(k):
 
 from .memory_config import EXPECTED, LAYOUTS
 
-def select_layout(digest,read):
+def select_layout(digest,read,base=None):
     for layout in sorted(LAYOUTS,key=lambda row:row['sha256']!=digest):
+        if not layout.get('controller_vtable') or not layout.get('signatures'):continue
         try:
             if all(read(int(address,16),len(bytes.fromhex(signature)))==bytes.fromhex(signature)
-                   for address,signature in layout['signatures']):return layout
+                   for address,signature in layout['signatures']):
+                tables=layout.get('module_vtables',[])
+                if tables and base is None:continue
+                if not all(functions and read(int(address,16),len(functions)*8)==b''.join(struct.pack('<Q',base+int(function,16)) for function in functions) for address,functions in tables):continue
+                return layout
         except (OSError,ValueError):continue
     raise ValueError('게임 패치로 메모리 주소 확인 필요 · 기존 주소 배치 불일치 ('+digest[:12]+')')
 
 class Live:
     def __init__(self):
+        self.layout_verified=False
         self.k=api(); self.pid=discover(self.k); self.h=self.k.OpenProcess(0x410,False,self.pid)
         if not self.h: raise c.WinError(c.get_last_error())
         try:
@@ -90,7 +97,10 @@ class Live:
             with self.path.open("rb") as executable:
                 self.sha = hashlib.file_digest(executable, "sha256").hexdigest()
             self.layout = None
-            self.layout=select_layout(self.sha,self.read)
+            self.layout=select_layout(self.sha,self.read,self.base)
+            self.player_offsets=self.layout['player_offsets']
+            self.layout_verified=True
+            self.known_hash=self.layout['sha256']==self.sha
         except Exception:
             self.close()
             raise

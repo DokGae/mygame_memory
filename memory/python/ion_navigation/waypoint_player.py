@@ -1,12 +1,12 @@
-"""Build-bound local-player reads only; independent of selected combat targets."""
+"""Signature-verified local-player reads only; independent of selected combat targets."""
 import math
 import struct
 from .memory_config import EXPECTED
 from .memory_config import PLAYER_OFFSETS
 
 def player_state(live):
-    if live.sha!=EXPECTED:raise ValueError('지원하지 않는 게임 빌드')
-    o=PLAYER_OFFSETS
+    if not getattr(live,'layout_verified',False):raise ValueError('코드 서명으로 검증한 경유지 주소 배치가 필요합니다')
+    o=getattr(live,'player_offsets',PLAYER_OFFSETS)
     read=live.read_va;ptr=lambda a:struct.unpack('<Q',read(a,8))[0]
     chunks=struct.unpack('<Q',live.read(0xfbea850,8))[0]
     count=struct.unpack('<i',live.read(0xfbea864,4))[0]
@@ -22,12 +22,25 @@ def player_state(live):
     context=ptr(root+o['context']);manager=ptr(context+o['manager'])
     own_handle=read(manager+o['own_handle'],8);own=resolve(own_handle);component=ptr(own+o['component']);controller=ptr(own+o['controller'])
     head=read(controller,0x20);vtable,flags,index=struct.unpack_from('<QIi',head)
-    controller_vtable=int((getattr(live,'layout',None) or {}).get('controller_vtable','0xeb61878'),16)
+    controller_vtable=int(live.layout['controller_vtable'],16)
     if vtable!=live.base+controller_vtable or flags&0x70200010 or not 0<=index<count:raise ValueError('플레이어 컨트롤러 변경')
     entry=ptr(chunks+(index>>16)*8)+(index&65535)*24;row=read(entry,24)
     if struct.unpack_from('<Q',row)[0]!=controller or struct.unpack_from('<i',row,16)[0]<=0 or struct.unpack_from('<I',row,8)[0]&0x70200000:raise ValueError('플레이어 컨트롤러 객체 변경')
     position=struct.unpack('<ddd',read(component+o['position'],24))
-    camera=ptr(controller+o['camera']);yaw=struct.unpack('<d',read(camera+o['yaw'],8))[0]
+    camera=ptr(controller+o['camera'])
+    camera_guard=live.layout.get('camera_guard')
+    if camera_guard:
+        camera_header=read(camera,0x20);camera_vtable,camera_flags,camera_index=struct.unpack_from('<QIi',camera_header)
+        if camera_vtable!=live.base+int(camera_guard['vtable'],16) or camera_flags&0x70200010 or not 0<=camera_index<count:
+            raise ValueError('카메라 객체 종류/신원 변경')
+        camera_entry=ptr(chunks+(camera_index>>16)*8)+(camera_index&65535)*24
+        camera_row=read(camera_entry,24)
+        # Direct UObject pointers may have serial 0 until a weak handle is assigned.
+        if (struct.unpack_from('<Q',camera_row)[0]!=camera or struct.unpack_from('<i',camera_row,16)[0]<0
+                or struct.unpack_from('<I',camera_row,8)[0]&0x70200000
+                or ptr(camera+int(camera_guard['owner_offset'],16))!=controller):
+            raise ValueError('카메라 등록/소유자 변경')
+    yaw=struct.unpack('<d',read(camera+o['yaw'],8))[0]
     pitch=struct.unpack('<d',read(camera+o['pitch'],8))[0]
     cursor=bool(read(controller+o['cursor'],1)[0]&1)
     mounted=None;mount_detail='탑승 레이아웃 없음'
@@ -56,4 +69,7 @@ def player_state(live):
             or own_handle!=read(manager+o['own_handle'],8) or own!=resolve(own_handle)
             or component!=ptr(own+o['component']) or controller!=ptr(own+o['controller']) or row!=read(entry,24)):
         raise ValueError('플레이어 상태 변경 중')
-    return {'owner':{'actor':hex(own),'position':position},'yaw':yaw,'pitch':pitch,'cursor':cursor,'mounted':mounted,'mount_detail':mount_detail}
+    if camera_guard and (camera!=ptr(controller+o['camera']) or camera_header!=read(camera,0x20)
+            or camera_row!=read(camera_entry,24) or ptr(camera+int(camera_guard['owner_offset'],16))!=controller):
+        raise ValueError('카메라 상태 변경 중')
+    return {'validation':{'camera':'structure_checked' if camera_guard else 'pointer_values_only','mount':'structure_checked' if mounted is not None else 'unknown','behavior':'unverified'},'owner':{'actor':hex(own),'position':position},'yaw':yaw,'pitch':pitch,'cursor':cursor,'mounted':mounted,'mount_detail':mount_detail}

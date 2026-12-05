@@ -25,7 +25,9 @@ def wrap(native_check):
                 live = Live()
                 value = player_state(live)
                 self._result = {'status': 'readable', 'value': value, 'pid': live.pid,
-                                'sha256': live.sha, 'sampled_at': time.time(), 'behavior_verified': False}
+                                'sha256': live.sha, 'layout': getattr(live,'layout',{}).get('name'),
+                                'known_hash': getattr(live,'known_hash',None), 'layout_verified': getattr(live,'layout_verified',False),
+                                'compatibility_policy': 'code_signatures_and_validated_reads', 'sampled_at': time.time(), 'behavior_verified': False}
             except Exception as error:
                 self._result = {'status': 'unverified', 'value': None, 'detail': str(error),
                                 'sampled_at': time.time(), 'behavior_verified': False}
@@ -46,7 +48,8 @@ def wrap(native_check):
                 if row['id'] not in ('navigation', 'mount'):
                     continue
                 if row['id'] == 'navigation':
-                    row['value'] = {key: value.get(key) for key in ('owner', 'yaw', 'pitch', 'cursor')} if readable else None
+                    row['value'] = {key: value.get(key) for key in ('owner', 'yaw', 'pitch', 'cursor', 'validation')} if readable else None
+                    if readable:row['value']['compatibility']={key:result.get(key) for key in ('layout','known_hash','layout_verified','compatibility_policy')}
                     ok = readable
                 else:
                     row['value'] = {'mounted': value.get('mounted'), 'detail': value.get('mount_detail')} if readable else None
