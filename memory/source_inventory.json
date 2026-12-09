@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "meaning": "Source constants, not runtime verification",
-  "fingerprint": "06d023814660b0f5a62e4d0e896d507d3dfc66c007da59cb4b970991ec235ddd",
+  "fingerprint": "99f739eb974bbb10c23c782abc91672abdbdd2a75443fe3db54236926aa7f8ae",
   "sources": [
     {
       "path": "engine/src/diagnostics.rs",
-      "sha256": "19b5f7322f13f0936330c66d58f9cc4ac228e2015488d7f79ff751ee59921214",
+      "sha256": "a13cf3c466025211d2f99d0b2e73b403d0ebf07605f768913d6a8a1a2ff1f68f",
       "constants": []
     },
     {
@@ -25,7 +25,7 @@
     },
     {
       "path": "memory/source/cube_overlay/build_layout.rs",
-      "sha256": "7ed749f04c7022f8521c6398e17dfa809ed49c4225490f23caabd3fd19c62d52",
+      "sha256": "31189d2ee1378dc862b85838dfea5f2bb70c5d4f4baadf8e6184a6eb0a96bddb",
       "constants": []
     },
     {
@@ -494,7 +494,7 @@
     },
     {
       "path": "memory/source/cube_tpm/lib.rs",
-      "sha256": "9bed223c63117e70658dee5122cd04520d3a95b15e3d1479e6c1cb06f4bd4b4c",
+      "sha256": "821beafc4a864fe208e7017d327b71b6b017990aece376a4702fb06fd694dbb5",
       "constants": []
     },
     {
@@ -504,7 +504,7 @@
     },
     {
       "path": "memory/source/engine/build_layout.rs",
-      "sha256": "7ed749f04c7022f8521c6398e17dfa809ed49c4225490f23caabd3fd19c62d52",
+      "sha256": "31189d2ee1378dc862b85838dfea5f2bb70c5d4f4baadf8e6184a6eb0a96bddb",
       "constants": []
     },
     {
