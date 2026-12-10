@@ -1,18 +1,18 @@
 {
   "schema": 1,
   "repository": "DokGae/mygame_memory",
-  "prepared_at": "2026-12-09T04:23:21.637638+00:00",
-  "version": "2026.12.09.5",
+  "prepared_at": "2026-12-10T09:09:35.414483+00:00",
+  "version": "2026.12.10.1",
   "api": 1,
   "features": {
     "monitor": 1,
     "navigation": 1,
     "cube_tpm": 1
   },
-  "manifest_sha256": "a114a1bf4dddfa05928bc19502644630f5ddb25e6fd081b25a29cbd837519660",
+  "manifest_sha256": "db88923a5b295b4366876d80d2896ab57ef8e84563c72b1bae1afedba36527aa",
   "archive": {
-    "url": "https://github.com/DokGae/mygame_memory/releases/download/memory-v2026.12.09.5/memory.zip",
-    "size": 3731248,
-    "sha256": "e8a941d87864464ace23a5422a25429dd273876f31e137a77d264aae0ddcf6c8"
+    "url": "https://github.com/DokGae/mygame_memory/releases/download/memory-v2026.12.10.1/memory.zip",
+    "size": 3741441,
+    "sha256": "9389967941964a1c53747623f1f6e82d46c3429d7358f34891ba64b17860497c"
   }
 }

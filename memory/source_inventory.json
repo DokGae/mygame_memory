@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "meaning": "Source constants, not runtime verification",
-  "fingerprint": "99f739eb974bbb10c23c782abc91672abdbdd2a75443fe3db54236926aa7f8ae",
+  "fingerprint": "15588e56968d4167360b85a7ccf8084739b376b7f64714d415afe9beafe6a850",
   "sources": [
     {
       "path": "engine/src/diagnostics.rs",
@@ -10,7 +10,7 @@
     },
     {
       "path": "engine/src/settings.rs",
-      "sha256": "1ed1447b096f44340c8ddb1589791b948d6fa2c13e6b3fdfc6e46d778e3be4fc",
+      "sha256": "2a564e1d2ba28a6574b397b31c9dd505f0aad51298d3db927649529206485e16",
       "constants": [
         {
           "line": 78,
@@ -25,7 +25,7 @@
     },
     {
       "path": "memory/source/cube_overlay/build_layout.rs",
-      "sha256": "31189d2ee1378dc862b85838dfea5f2bb70c5d4f4baadf8e6184a6eb0a96bddb",
+      "sha256": "3c82028e4035d8c6c6d54958cd939ac1fb2c0823f52b26117fa3e8b9b15842c3",
       "constants": []
     },
     {
@@ -504,7 +504,7 @@
     },
     {
       "path": "memory/source/engine/build_layout.rs",
-      "sha256": "31189d2ee1378dc862b85838dfea5f2bb70c5d4f4baadf8e6184a6eb0a96bddb",
+      "sha256": "3c82028e4035d8c6c6d54958cd939ac1fb2c0823f52b26117fa3e8b9b15842c3",
       "constants": []
     },
     {
