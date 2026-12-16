@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "meaning": "Source constants, not runtime verification",
-  "fingerprint": "15588e56968d4167360b85a7ccf8084739b376b7f64714d415afe9beafe6a850",
+  "fingerprint": "6ae10cb86309f9ce057078f68e35e1d9fa4cd567d90dfe58959cc87b19a70d2f",
   "sources": [
     {
       "path": "engine/src/diagnostics.rs",
-      "sha256": "a13cf3c466025211d2f99d0b2e73b403d0ebf07605f768913d6a8a1a2ff1f68f",
+      "sha256": "0d4744689e40f9c3a5856118eb7a010c3969890f63aaeb01eddd1e1c0126f852",
       "constants": []
     },
     {
@@ -25,8 +25,26 @@
     },
     {
       "path": "memory/source/cube_overlay/build_layout.rs",
-      "sha256": "3c82028e4035d8c6c6d54958cd939ac1fb2c0823f52b26117fa3e8b9b15842c3",
-      "constants": []
+      "sha256": "042c4a0ddddcc7fb4908dfcf1e90ae8e29889b04059e1eef4dfbcbecc6b820f3",
+      "constants": [
+        {
+          "line": 79,
+          "code": "if row.context_offsets.iter().any(|(k,v)| !valid_number(k) || !valid_number(v) || !(0x100..=0x4000).contains(&number(v))) || row.root_context_offset.as_deref().is_some_and(|v| !valid_number(v) || !(0x100..=0x2000).contains(&number(v))) || row.sha256.len()!=64 || !row.sha256.bytes().all(|b| b.is_ascii_hexdigit()) || row.signatures.is_empty()",
+          "values": [
+            "0x100",
+            "0x4000",
+            "0x100",
+            "0x2000"
+          ]
+        },
+        {
+          "line": 101,
+          "code": "pub fn root_context_offset(&self) -> u64 { self.root_context_offset.as_deref().map(number).unwrap_or(0x430) }",
+          "values": [
+            "0x430"
+          ]
+        }
+      ]
     },
     {
       "path": "memory/source/cube_overlay/hud.rs",
@@ -311,10 +329,17 @@
     },
     {
       "path": "memory/source/cube_overlay/memory.rs",
-      "sha256": "9cb05bcad9cf12546fdcc82bb994b933a7965837cdf6ad6198052b8d545982a2",
+      "sha256": "fb2aa93e2dbf7863b3cb4919573ffbc7609876fab90ee11de26961ff15c99d6b",
       "constants": [
         {
-          "line": 18,
+          "line": 5,
+          "code": "fn root_context_offset(&self) -> u64 { 0x430 }",
+          "values": [
+            "0x430"
+          ]
+        },
+        {
+          "line": 20,
           "code": "Ok(0xc20)",
           "values": [
             "0xc20"
@@ -324,17 +349,24 @@
     },
     {
       "path": "memory/source/cube_overlay/process.rs",
-      "sha256": "261566cb9895368ea449c9c07692d8641c42a9384234f4e66120a48554f4bb66",
+      "sha256": "a88841610e0f8504b20a2e6040991c2a26e654f686436b7bc44c66b3892a105b",
       "constants": [
         {
-          "line": 203,
+          "line": 185,
+          "code": "fn root_context_offset(&self) -> u64 { self.layout.map_or(0x430, |l| l.root_context_offset()) }",
+          "values": [
+            "0x430"
+          ]
+        },
+        {
+          "line": 205,
           "code": "(self.features.get(\"mouse\") == Some(&true)).then_some(self.base + self.rva(0xeb61878))",
           "values": [
             "0xeb61878"
           ]
         },
         {
-          "line": 213,
+          "line": 215,
           "code": "if address < 0x10000 || size == 0 || size > MAX_READ || end >= 0x800000000000 {",
           "values": [
             "0x10000",
@@ -345,7 +377,7 @@
     },
     {
       "path": "memory/source/cube_overlay/scanner.rs",
-      "sha256": "69a73e530414a2408c973e6ed36b0ba50a19b09a21a3ace00320ff2612d0798c",
+      "sha256": "e8cd225f93c10e4fb79ecb12762d947107f03bef63b7cacfb5141c40b7db5137",
       "constants": [
         {
           "line": 50,
@@ -394,13 +426,6 @@
           "code": "let root_handle = r.at(0x102b5b10, 8)?;",
           "values": [
             "0x102b5b10"
-          ]
-        },
-        {
-          "line": 97,
-          "code": "let ctx = r.pointer(root + 0x430)?;",
-          "values": [
-            "0x430"
           ]
         },
         {
@@ -463,13 +488,6 @@
           ]
         },
         {
-          "line": 127,
-          "code": "|| ctx != r.pointer(root + 0x430)?",
-          "values": [
-            "0x430"
-          ]
-        },
-        {
           "line": 128,
           "code": "|| manager != r.pointer(ctx + 0x88)?",
           "values": [
@@ -504,12 +522,40 @@
     },
     {
       "path": "memory/source/engine/build_layout.rs",
-      "sha256": "3c82028e4035d8c6c6d54958cd939ac1fb2c0823f52b26117fa3e8b9b15842c3",
-      "constants": []
+      "sha256": "58d00385197b64f25ea52a1268c7c4d3836c8a319d8ea4acbe2caa60d628d61d",
+      "constants": [
+        {
+          "line": 94,
+          "code": "if row.context_offsets.iter().any(|(k,v)| !valid_number(k) || !valid_number(v) || !(0x100..=0x4000).contains(&number(v))) || row.root_context_offset.as_deref().is_some_and(|v| !valid_number(v) || !(0x100..=0x2000).contains(&number(v))) || row.sha256.len()!=64 || !row.sha256.bytes().all(|b| b.is_ascii_hexdigit()) || row.signatures.is_empty()",
+          "values": [
+            "0x100",
+            "0x4000",
+            "0x100",
+            "0x2000"
+          ]
+        },
+        {
+          "line": 103,
+          "code": "&& (0x100..=0x2000).contains(&h.selection_offset) && (0x100..=0x2000).contains(&h.label_offset))) {",
+          "values": [
+            "0x100",
+            "0x2000",
+            "0x100",
+            "0x2000"
+          ]
+        },
+        {
+          "line": 119,
+          "code": "pub fn root_context_offset(&self) -> u64 { self.root_context_offset.as_deref().map(number).unwrap_or(0x430) }",
+          "values": [
+            "0x430"
+          ]
+        }
+      ]
     },
     {
       "path": "memory/source/engine/hud.rs",
-      "sha256": "bed438cf65f5d30fc1fdf5e37ef82c04dabc2deb92952f4b42c71a5005422e1a",
+      "sha256": "2d6421c0e91c1c2335531b27e9c9ee8389b26c7a40657a3bf340ef65eefc1974",
       "constants": [
         {
           "line": 6,
@@ -540,105 +586,175 @@
           ]
         },
         {
-          "line": 43,
-          "code": "Ok(matches!(r.read(address + 0xe4, 1)?[0], 0 | 3 | 4))",
+          "line": 50,
+          "code": "let h = r.read(actor, 0x20)?;",
           "values": [
-            "0xe4"
+            "0x20"
           ]
         },
         {
-          "line": 49,
-          "code": "&& u32_at(&row, 8)? & 0x70200000 == 0",
-          "values": [
-            "0x70200000"
-          ]
-        },
-        {
-          "line": 53,
-          "code": "let data = r.pointer(widget + 0x1b0)?;",
-          "values": [
-            "0x1b0"
-          ]
-        },
-        {
-          "line": 54,
-          "code": "let h = r.read(data + 0x10, 16)?;",
-          "values": [
-            "0x10"
-          ]
-        },
-        {
-          "line": 66,
-          "code": "if words.last() != Some(&0) || h != r.read(data + 0x10, 16)? {",
-          "values": [
-            "0x10"
-          ]
-        },
-        {
-          "line": 73,
-          "code": "let chunks = u64_at(&r.at(0xfbea850, 8)?, 0)?;",
-          "values": [
-            "0xfbea850"
-          ]
-        },
-        {
-          "line": 74,
+          "line": 52,
           "code": "let count = i32_at(&r.at(0xfbea864, 4)?, 0)?;",
           "values": [
             "0xfbea864"
           ]
         },
         {
-          "line": 85,
+          "line": 53,
+          "code": "if u64_at(&h, 0)? != r.base()+expected || u32_at(&h, 8)? & 0x70200010 != 0",
+          "values": [
+            "0x70200010"
+          ]
+        },
+        {
+          "line": 57,
+          "code": "let chunks = u64_at(&r.at(0xfbea850, 8)?, 0)?;",
+          "values": [
+            "0xfbea850"
+          ]
+        },
+        {
+          "line": 68,
+          "code": "let selected = r.read(context+r.context_offset(0xf38),24)?;",
+          "values": [
+            "0xf38"
+          ]
+        },
+        {
+          "line": 75,
+          "code": "let tree = r.pointer(label+0x20)?;",
+          "values": [
+            "0x20"
+          ]
+        },
+        {
+          "line": 76,
+          "code": "if r.pointer(tree+0x20)? != item.actor || !visible(r,label)? {",
+          "values": [
+            "0x20"
+          ]
+        },
+        {
+          "line": 82,
+          "code": "|| r.pointer(item.actor+layout.label_offset)? != label || r.pointer(label+0x20)? != tree",
+          "values": [
+            "0x20"
+          ]
+        },
+        {
+          "line": 83,
+          "code": "|| r.pointer(tree+0x20)? != item.actor || text(r,label,32)? != label_text",
+          "values": [
+            "0x20"
+          ]
+        },
+        {
+          "line": 84,
+          "code": "|| r.read(context+r.context_offset(0xf38),24)? != selected || r.read(item.actor+layout.selection_offset,24)? != selected {",
+          "values": [
+            "0xf38"
+          ]
+        },
+        {
+          "line": 138,
+          "code": "Ok(matches!(r.read(address + 0xe4, 1)?[0], 0 | 3 | 4))",
+          "values": [
+            "0xe4"
+          ]
+        },
+        {
+          "line": 144,
+          "code": "&& u32_at(&row, 8)? & 0x70200000 == 0",
+          "values": [
+            "0x70200000"
+          ]
+        },
+        {
+          "line": 148,
+          "code": "let data = r.pointer(widget + 0x1b0)?;",
+          "values": [
+            "0x1b0"
+          ]
+        },
+        {
+          "line": 149,
+          "code": "let h = r.read(data + 0x10, 16)?;",
+          "values": [
+            "0x10"
+          ]
+        },
+        {
+          "line": 161,
+          "code": "if words.last() != Some(&0) || h != r.read(data + 0x10, 16)? {",
+          "values": [
+            "0x10"
+          ]
+        },
+        {
+          "line": 173,
+          "code": "let chunks = u64_at(&r.at(0xfbea850, 8)?, 0)?;",
+          "values": [
+            "0xfbea850"
+          ]
+        },
+        {
+          "line": 174,
+          "code": "let count = i32_at(&r.at(0xfbea864, 4)?, 0)?;",
+          "values": [
+            "0xfbea864"
+          ]
+        },
+        {
+          "line": 185,
           "code": "if actor == 0 || serial <= 0 || u32_at(row, 8)? & 0x70200000 != 0 {",
           "values": [
             "0x70200000"
           ]
         },
         {
-          "line": 94,
+          "line": 196,
           "code": "if vtable == DEATH && u32_at(&r.read(actor + 8, 4)?, 0)? & 0x10 != 0 {",
           "values": [
             "0x10"
           ]
         },
         {
-          "line": 136,
+          "line": 240,
           "code": "r.read(item.actor + 0xe4, 1)",
           "values": [
             "0xe4"
           ]
         },
         {
-          "line": 151,
+          "line": 262,
           "code": "if let Ok(widget) = r.pointer(item.actor + 0x410)",
           "values": [
             "0x410"
           ]
         },
         {
-          "line": 162,
+          "line": 273,
           "code": "let raw = r.read(item.actor + 0x658, 48)?;",
           "values": [
             "0x658"
           ]
         },
         {
-          "line": 168,
+          "line": 279,
           "code": "let a = r.read(label + 0xe4, 1)?[0];",
           "values": [
             "0xe4"
           ]
         },
         {
-          "line": 169,
+          "line": 280,
           "code": "let b = r.read(bar + 0xe4, 1)?[0];",
           "values": [
             "0xe4"
           ]
         },
         {
-          "line": 186,
+          "line": 297,
           "code": "if r.read(label + 0xe4, 1)?[0] != a || r.read(bar + 0xe4, 1)?[0] != b {",
           "values": [
             "0xe4",
@@ -646,29 +762,29 @@
           ]
         },
         {
-          "line": 197,
+          "line": 308,
           "code": "let identity = r.read(item.actor + 0x430, 4)?;",
           "values": [
             "0x430"
           ]
         },
         {
-          "line": 199,
+          "line": 310,
           "code": "let active = r.read(item.actor + 0x8fb, 1)?[0];",
           "values": [
             "0x8fb"
           ]
         },
         {
-          "line": 200,
+          "line": 311,
           "code": "if active > 1 || identity != r.read(item.actor + 0x430, 4)? {",
           "values": [
             "0x430"
           ]
         },
         {
-          "line": 215,
-          "code": "let map = Sparse::read(r, context + 0xe48, 0x30, 32, 128)?;",
+          "line": 326,
+          "code": "let map = Sparse::read(r, context + r.context_offset(0xe48), 0x30, 32, 128)?;",
           "values": [
             "0xe48",
             "0x30"
@@ -678,29 +794,36 @@
     },
     {
       "path": "memory/source/engine/maintenance.rs",
-      "sha256": "e14b10384b306ee098d737856760a1b13a62416e5ed98690f8f2a872d4534289",
+      "sha256": "6969bb117ad300d7bb03ce43d3992ad340cfc254e8bcfbb18b8bd25bd021cbc5",
       "constants": []
     },
     {
       "path": "memory/source/engine/memory.rs",
-      "sha256": "90ef70e37861e818ad2bf036684d217a0adf92863f4592647f84bf395dbb798d",
+      "sha256": "780d3c56b5512455e78cec4e2f9abf9b354f9ae16093955ac0f9376cf75b58a3",
       "constants": [
         {
-          "line": 18,
+          "line": 8,
+          "code": "fn root_context_offset(&self) -> u64 { 0x430 }",
+          "values": [
+            "0x430"
+          ]
+        },
+        {
+          "line": 21,
           "code": "Ok(0xc20)",
           "values": [
             "0xc20"
           ]
         },
         {
-          "line": 203,
+          "line": 206,
           "code": "let mode = r.at(0x102b7440, 1)?;",
           "values": [
             "0x102b7440"
           ]
         },
         {
-          "line": 204,
+          "line": 207,
           "code": "let state = r.at(0x10062970, 0x88)?;",
           "values": [
             "0x10062970",
@@ -708,42 +831,42 @@
           ]
         },
         {
-          "line": 206,
+          "line": 209,
           "code": "let last = i64_at(&state, 0x80)?;",
           "values": [
             "0x80"
           ]
         },
         {
-          "line": 207,
+          "line": 210,
           "code": "let raw = r.at(0x10158778, 8)?;",
           "values": [
             "0x10158778"
           ]
         },
         {
-          "line": 219,
+          "line": 222,
           "code": "if r.at(0x10062970, 8)? != state[..8]",
           "values": [
             "0x10062970"
           ]
         },
         {
-          "line": 220,
+          "line": 223,
           "code": "|| r.at(0x102b7440, 1)? != mode",
           "values": [
             "0x102b7440"
           ]
         },
         {
-          "line": 221,
+          "line": 224,
           "code": "|| r.at(0x10158778, 8)? != raw",
           "values": [
             "0x10158778"
           ]
         },
         {
-          "line": 229,
+          "line": 232,
           "code": "let map = Sparse::read(r, actor + 0x2928, 0x50, 64, 2048)?;",
           "values": [
             "0x2928",
@@ -751,7 +874,7 @@
           ]
         },
         {
-          "line": 238,
+          "line": 241,
           "code": "let raw = r.read(value + 0x20, 0x51)?;",
           "values": [
             "0x20",
@@ -759,7 +882,7 @@
           ]
         },
         {
-          "line": 264,
+          "line": 267,
           "code": "level: (raw[0x50] > 0).then_some(raw[0x50]),",
           "values": [
             "0x50",
@@ -767,77 +890,77 @@
           ]
         },
         {
-          "line": 275,
+          "line": 278,
           "code": "let resource = r.pointer(actor + 0x2738)?;",
           "values": [
             "0x2738"
           ]
         },
         {
-          "line": 279,
+          "line": 282,
           "code": "let address = resource + 0xb0;",
           "values": [
             "0xb0"
           ]
         },
         {
-          "line": 280,
+          "line": 283,
           "code": "let h = r.read(address, 0x54)?;",
           "values": [
             "0x54"
           ]
         },
         {
-          "line": 283,
+          "line": 286,
           "code": "let free = i32_at(&h, 0x3c)?;",
           "values": [
             "0x3c"
           ]
         },
         {
-          "line": 284,
+          "line": 287,
           "code": "let buckets = i32_at(&h, 0x50)?;",
           "values": [
             "0x50"
           ]
         },
         {
-          "line": 295,
+          "line": 298,
           "code": "let bucket_pointer = u64_at(&h, 0x48)?;",
           "values": [
             "0x48"
           ]
         },
         {
-          "line": 298,
+          "line": 301,
           "code": "address + 0x40",
           "values": [
             "0x40"
           ]
         },
         {
-          "line": 325,
+          "line": 328,
           "code": "|| h != r.read(address, 0x54)?",
           "values": [
             "0x54"
           ]
         },
         {
-          "line": 326,
+          "line": 329,
           "code": "|| resource != r.pointer(actor + 0x2738)?",
           "values": [
             "0x2738"
           ]
         },
         {
-          "line": 333,
+          "line": 336,
           "code": "let system = r.pointer(context + 0xa8)?;",
           "values": [
             "0xa8"
           ]
         },
         {
-          "line": 334,
+          "line": 337,
           "code": "let map = Sparse::read(r, system + 0x1b8, 0x38, 40, 4096)?;",
           "values": [
             "0x1b8",
@@ -845,119 +968,119 @@
           ]
         },
         {
-          "line": 357,
+          "line": 360,
           "code": "if system != r.pointer(context + 0xa8)? {",
           "values": [
             "0xa8"
           ]
         },
         {
-          "line": 363,
+          "line": 366,
           "code": "let system = r.pointer(context + 0xa8)?;",
           "values": [
             "0xa8"
           ]
         },
         {
-          "line": 364,
+          "line": 367,
           "code": "let map = Sparse::read(r, system + r.charge_map_offset()?, 0x50, 56, 4096)?;",
           "values": [
             "0x50"
           ]
         },
         {
-          "line": 388,
+          "line": 391,
           "code": "if system != r.pointer(context + 0xa8)? {",
           "values": [
             "0xa8"
           ]
         },
         {
-          "line": 394,
+          "line": 397,
           "code": "let identity = r.pointer(actor + 0x2728)?;",
           "values": [
             "0x2728"
           ]
         },
         {
-          "line": 396,
+          "line": 399,
           "code": "let h = r.read(record + 0x28, 16)?;",
           "values": [
             "0x28"
           ]
         },
         {
-          "line": 413,
+          "line": 416,
           "code": "|| h != r.read(record + 0x28, 16)?",
           "values": [
             "0x28"
           ]
         },
         {
-          "line": 415,
+          "line": 418,
           "code": "|| identity != r.pointer(actor + 0x2728)?",
           "values": [
             "0x2728"
           ]
         },
         {
-          "line": 422,
+          "line": 425,
           "code": "let component = r.pointer(actor + 0x1c0)?;",
           "values": [
             "0x1c0"
           ]
         },
         {
-          "line": 423,
+          "line": 426,
           "code": "let raw = r.read(component + 0x270, 56)?;",
           "values": [
             "0x270"
           ]
         },
         {
-          "line": 428,
+          "line": 431,
           "code": "if component != r.pointer(actor + 0x1c0)? {",
           "values": [
             "0x1c0"
           ]
         },
         {
-          "line": 462,
+          "line": 465,
           "code": "let npc_pointer = r.pointer(address + 0x2748).ok();",
           "values": [
             "0x2748"
           ]
         },
         {
-          "line": 466,
+          "line": 469,
           "code": "let raw = r.read(descriptor, 0x1e)?;",
           "values": [
             "0x1e"
           ]
         },
         {
-          "line": 470,
+          "line": 473,
           "code": "|| descriptor != r.pointer(address + 0x2748)?",
           "values": [
             "0x2748"
           ]
         },
         {
-          "line": 471,
+          "line": 474,
           "code": "|| raw != r.read(descriptor, 0x1e)?",
           "values": [
             "0x1e"
           ]
         },
         {
-          "line": 475,
+          "line": 478,
           "code": "Ok((code, raw[0x1d]))",
           "values": [
             "0x1d"
           ]
         },
         {
-          "line": 478,
+          "line": 481,
           "code": "// HUD reads actor+0x2758, then ECharacterClass byte +0x27. Bind the",
           "values": [
             "0x2758",
@@ -965,65 +1088,65 @@
           ]
         },
         {
-          "line": 482,
+          "line": 485,
           "code": "let descriptor = r.pointer(address + 0x2758)?;",
           "values": [
             "0x2758"
           ]
         },
         {
-          "line": 486,
+          "line": 489,
           "code": "let raw = r.read(descriptor, 0x28)?;",
           "values": [
             "0x28"
           ]
         },
         {
-          "line": 488,
+          "line": 491,
           "code": "|| descriptor != r.pointer(address + 0x2758)?",
           "values": [
             "0x2758"
           ]
         },
         {
-          "line": 489,
+          "line": 492,
           "code": "|| raw != r.read(descriptor, 0x28)?",
           "values": [
             "0x28"
           ]
         },
         {
-          "line": 493,
+          "line": 496,
           "code": "Ok(raw[0x27])",
           "values": [
             "0x27"
           ]
         },
         {
-          "line": 536,
-          "code": "let skills = Sparse::read(r, ctx + 0x1238, 0x30, 56, 128)?;",
+          "line": 539,
+          "code": "let skills = Sparse::read(r, ctx + r.context_offset(0x1238), 0x30, 56, 128)?;",
           "values": [
             "0x1238",
             "0x30"
           ]
         },
         {
-          "line": 537,
-          "code": "let items = Sparse::read(r, ctx + 0x1148, 0x30, 56, 128)?;",
+          "line": 540,
+          "code": "let items = Sparse::read(r, ctx + r.context_offset(0x1148), 0x30, 56, 128)?;",
           "values": [
             "0x1148",
             "0x30"
           ]
         },
         {
-          "line": 571,
+          "line": 574,
           "code": "let system = r.pointer(context + 0xa0)?;",
           "values": [
             "0xa0"
           ]
         },
         {
-          "line": 572,
+          "line": 575,
           "code": "let map = Sparse::read(r, system + 0x110, 0x50, 32, 256)?;",
           "values": [
             "0x110",
@@ -1031,14 +1154,14 @@
           ]
         },
         {
-          "line": 591,
+          "line": 594,
           "code": "let table = r.address(0x1026a600);",
           "values": [
             "0x1026a600"
           ]
         },
         {
-          "line": 592,
+          "line": 595,
           "code": "let h = r.read(table + 0x60, 0x60)?;",
           "values": [
             "0x60",
@@ -1046,42 +1169,42 @@
           ]
         },
         {
-          "line": 596,
+          "line": 599,
           "code": "let bucket_n = i32_at(&h, 0x58)?;",
           "values": [
             "0x58"
           ]
         },
         {
-          "line": 597,
+          "line": 600,
           "code": "let mut buckets = u64_at(&h, 0x50)?;",
           "values": [
             "0x50"
           ]
         },
         {
-          "line": 599,
+          "line": 602,
           "code": "buckets = table + 0xa8",
           "values": [
             "0xa8"
           ]
         },
         {
-          "line": 630,
+          "line": 633,
           "code": "let detail = r.pointer(metadata + 0xd8)?;",
           "values": [
             "0xd8"
           ]
         },
         {
-          "line": 634,
+          "line": 637,
           "code": "r.read(detail + 0x18, 1)?[0]",
           "values": [
             "0x18"
           ]
         },
         {
-          "line": 642,
+          "line": 645,
           "code": "if system != r.pointer(context + 0xa0)? || h != r.read(table + 0x60, 0x60)? {",
           "values": [
             "0xa0",
@@ -1090,217 +1213,196 @@
           ]
         },
         {
-          "line": 651,
+          "line": 654,
           "code": "let controller = r.pointer(own + 0x370)?;",
           "values": [
             "0x370"
           ]
         },
         {
-          "line": 652,
+          "line": 655,
           "code": "let header = r.read(controller, 0x20)?;",
           "values": [
             "0x20"
           ]
         },
         {
-          "line": 654,
+          "line": 657,
           "code": "let count = i32_at(&r.at(0xfbea864, 4)?, 0)?;",
           "values": [
             "0xfbea864"
           ]
         },
         {
-          "line": 656,
+          "line": 659,
           "code": "|| u32_at(&header, 8)? & 0x70200010 != 0",
           "values": [
             "0x70200010"
           ]
         },
         {
-          "line": 664,
+          "line": 667,
           "code": "let chunks = u64_at(&r.at(0xfbea850, 8)?, 0)?;",
           "values": [
             "0xfbea850"
           ]
         },
         {
-          "line": 670,
+          "line": 673,
           "code": "|| u32_at(&row, 8)? & 0x70200000 != 0",
           "values": [
             "0x70200000"
           ]
         },
         {
-          "line": 674,
+          "line": 677,
           "code": "let active = r.read(controller + 0x5f4, 1)?[0] & 1 != 0;",
           "values": [
             "0x5f4"
           ]
         },
         {
-          "line": 675,
+          "line": 678,
           "code": "if controller != r.pointer(own + 0x370)?",
           "values": [
             "0x370"
           ]
         },
         {
-          "line": 676,
+          "line": 679,
           "code": "|| header != r.read(controller, 0x20)?",
           "values": [
             "0x20"
           ]
         },
         {
-          "line": 684,
+          "line": 687,
           "code": "let chunks = u64_at(&r.at(0xfbea850, 8)?, 0)?;",
           "values": [
             "0xfbea850"
           ]
         },
         {
-          "line": 685,
+          "line": 688,
           "code": "let count = i32_at(&r.at(0xfbea864, 4)?, 0)?;",
           "values": [
             "0xfbea864"
           ]
         },
         {
-          "line": 698,
+          "line": 701,
           "code": "if ptr == 0 || i32_at(&row, 16)? != serial || u32_at(&row, 8)? & 0x30200000 != 0 {",
           "values": [
             "0x30200000"
           ]
         },
         {
-          "line": 703,
+          "line": 706,
           "code": "let root_handle = r.at(0x102b5b10, 8)?;",
           "values": [
             "0x102b5b10"
           ]
         },
         {
-          "line": 705,
-          "code": "let ctx = r.pointer(root + 0x430)?;",
-          "values": [
-            "0x430"
-          ]
-        },
-        {
-          "line": 706,
+          "line": 709,
           "code": "let manager = r.pointer(ctx + 0x88)?;",
           "values": [
             "0x88"
           ]
         },
         {
-          "line": 707,
+          "line": 710,
           "code": "let own_handle = r.read(manager + 0x48, 8)?;",
           "values": [
             "0x48"
           ]
         },
         {
-          "line": 709,
-          "code": "let descriptor = r.read(ctx + 0xf38, 24)?;",
+          "line": 712,
+          "code": "let descriptor = r.read(ctx + r.context_offset(0xf38), 24)?;",
           "values": [
             "0xf38"
           ]
         },
         {
-          "line": 713,
+          "line": 716,
           "code": "let h = r.read(manager + 0x2d0, 12)?;",
           "values": [
             "0x2d0"
           ]
         },
         {
-          "line": 747,
+          "line": 750,
           "code": "if root_handle != r.at(0x102b5b10, 8)?",
           "values": [
             "0x102b5b10"
           ]
         },
         {
-          "line": 748,
-          "code": "|| ctx != r.pointer(root + 0x430)?",
-          "values": [
-            "0x430"
-          ]
-        },
-        {
-          "line": 749,
+          "line": 752,
           "code": "|| manager != r.pointer(ctx + 0x88)?",
           "values": [
             "0x88"
           ]
         },
         {
-          "line": 750,
+          "line": 753,
           "code": "|| own_handle != r.read(manager + 0x48, 8)?",
           "values": [
             "0x48"
           ]
         },
         {
-          "line": 755,
-          "code": "let selection_stable = descriptor == r.read(ctx + 0xf38, 24)?;",
+          "line": 758,
+          "code": "let selection_stable = descriptor == r.read(ctx + r.context_offset(0xf38), 24)?;",
           "values": [
             "0xf38"
           ]
         },
         {
-          "line": 781,
+          "line": 784,
           "code": "let chunks = u64_at(&r.at(0xfbea850, 8)?, 0)?;",
           "values": [
             "0xfbea850"
           ]
         },
         {
-          "line": 782,
+          "line": 785,
           "code": "let count = i32_at(&r.at(0xfbea864, 4)?, 0)?;",
           "values": [
             "0xfbea864"
           ]
         },
         {
-          "line": 783,
+          "line": 786,
           "code": "let h = r.at(0x102b5b10, 8)?;",
           "values": [
             "0x102b5b10"
           ]
         },
         {
-          "line": 791,
+          "line": 794,
           "code": "if i32_at(&row, 16)? != serial || u32_at(&row, 8)? & 0x30200000 != 0 {",
           "values": [
             "0x30200000"
           ]
         },
         {
-          "line": 794,
-          "code": "let context = r.pointer(u64_at(&row, 0)? + 0x430)?;",
-          "values": [
-            "0x430"
-          ]
-        },
-        {
-          "line": 795,
+          "line": 798,
           "code": "let manager = r.pointer(context + 0x88)?;",
           "values": [
             "0x88"
           ]
         },
         {
-          "line": 796,
+          "line": 799,
           "code": "let owner = r.read(manager + 0x48, 8)?;",
           "values": [
             "0x48"
           ]
         },
         {
-          "line": 797,
+          "line": 800,
           "code": "if h != r.at(0x102b5b10, 8)? {",
           "values": [
             "0x102b5b10"
@@ -1310,17 +1412,24 @@
     },
     {
       "path": "memory/source/engine/process.rs",
-      "sha256": "1f04bad210d77222d00dee97e76f3286c4bd5ede3d90513c024a9c31556a61e3",
+      "sha256": "c605888732e709800d0d0d08c03f8b7a411d746945d0d135550cd84d0e63e56e",
       "constants": [
         {
-          "line": 200,
+          "line": 189,
+          "code": "fn root_context_offset(&self) -> u64 { self.layout.map_or(0x430, |l| l.root_context_offset()) }",
+          "values": [
+            "0x430"
+          ]
+        },
+        {
+          "line": 210,
           "code": "(self.features.get(\"mouse\") == Some(&true)).then_some(self.base + self.rva(0xeb61878))",
           "values": [
             "0xeb61878"
           ]
         },
         {
-          "line": 210,
+          "line": 220,
           "code": "if address < 0x10000 || size == 0 || size > MAX_READ || end >= 0x800000000000 {",
           "values": [
             "0x10000",
@@ -1494,7 +1603,7 @@
     },
     {
       "path": "memory/source/python/vendor/distance_target_memory.py",
-      "sha256": "38204280af7376e97238f1f83a6c095e1304fbdf8dbd8736658807baba2e4e4e",
+      "sha256": "33b272db9e8af4d1beddd49d78be1aa372863fcfd3e1f9faade74aa76a88ac1a",
       "constants": [
         {
           "line": 28,
@@ -1590,13 +1699,6 @@
           ]
         },
         {
-          "line": 97,
-          "code": "context = pointer(root + 0x430)",
-          "values": [
-            "0x430"
-          ]
-        },
-        {
           "line": 98,
           "code": "manager = pointer(context + 0x88)",
           "values": [
@@ -1612,9 +1714,9 @@
         },
         {
           "line": 103,
-          "code": "descriptor = read(context + 0xF38, 24)",
+          "code": "descriptor = read(context + live.context_offset(0xf38), 24)",
           "values": [
-            "0xF38"
+            "0xf38"
           ]
         },
         {
@@ -1629,13 +1731,6 @@
           "code": "if (root_handle != live.read(0x102B5B10, 8)",
           "values": [
             "0x102B5B10"
-          ]
-        },
-        {
-          "line": 145,
-          "code": "or context != pointer(root + 0x430)",
-          "values": [
-            "0x430"
           ]
         },
         {
@@ -1654,9 +1749,9 @@
         },
         {
           "line": 150,
-          "code": "if (descriptor != read(context + 0xF38, 24)",
+          "code": "if (descriptor != read(context + live.context_offset(0xf38), 24)",
           "values": [
-            "0xF38"
+            "0xf38"
           ]
         },
         {
@@ -1806,7 +1901,7 @@
     },
     {
       "path": "memory/source/python/vendor/hidden_cube_radar/client.py",
-      "sha256": "b2989990303c46e48b8772ed4c83487dead88c071c92211c5b6664d30306abfc",
+      "sha256": "6b3519d3872987e639ba891039e1f8d7bf6d23fb1814680b3497db352b63f18b",
       "constants": [
         {
           "line": 81,
@@ -1830,12 +1925,35 @@
             "0x10000",
             "0x800000000000"
           ]
+        },
+        {
+          "line": 118,
+          "code": "if not 0x100 <= offset <= 0x4000:",
+          "values": [
+            "0x100",
+            "0x4000"
+          ]
+        },
+        {
+          "line": 123,
+          "code": "value = self.layout.get(\"root_context_offset\", \"0x430\")",
+          "values": [
+            "0x430"
+          ]
+        },
+        {
+          "line": 125,
+          "code": "if not 0x100 <= offset <= 0x2000:",
+          "values": [
+            "0x100",
+            "0x2000"
+          ]
         }
       ]
     },
     {
       "path": "memory/source/python/vendor/hidden_cube_radar/cube_source.py",
-      "sha256": "d7134807cf91cec39c1812dedb70f652bda047cb874779830cbc0c8df5b93d32",
+      "sha256": "27c93bccc07dcb39946a8da2b542b2406a5728a1814d4725068b6887a1cf5860",
       "constants": [
         {
           "line": 42,
@@ -1936,13 +2054,6 @@
           ]
         },
         {
-          "line": 147,
-          "code": "context = pointer(root + 0x430)",
-          "values": [
-            "0x430"
-          ]
-        },
-        {
           "line": 148,
           "code": "manager = pointer(context + 0x88)",
           "values": [
@@ -1976,13 +2087,6 @@
           "code": "if (live.read(0x102B5B10, 8) != root_handle",
           "values": [
             "0x102B5B10"
-          ]
-        },
-        {
-          "line": 168,
-          "code": "or pointer(root + 0x430) != context",
-          "values": [
-            "0x430"
           ]
         },
         {
@@ -2274,7 +2378,7 @@
     },
     {
       "path": "memory/source/python/vendor/preset_hud_memory.py",
-      "sha256": "9d34f179da985feb06fd235f1eed2d266ae382a60b3857f5e52ad2fff66f1c38",
+      "sha256": "2bd7c2e0a6f850f41495e48c9dc4d70fb46b9b9baccc8111afa22b9b9900dcf5",
       "constants": [
         {
           "line": 10,
@@ -2379,13 +2483,6 @@
           "code": "if not ptr or flags & 0x30200000 or actual != serial:",
           "values": [
             "0x30200000"
-          ]
-        },
-        {
-          "line": 109,
-          "code": "context = self.pointer(ptr + 0x430)",
-          "values": [
-            "0x430"
           ]
         },
         {
@@ -2552,13 +2649,6 @@
           ]
         },
         {
-          "line": 270,
-          "code": "context = self.pointer(root + 0x430)",
-          "values": [
-            "0x430"
-          ]
-        },
-        {
           "line": 271,
           "code": "manager = self.pointer(context + 0x88)",
           "values": [
@@ -2595,21 +2685,21 @@
         },
         {
           "line": 300,
-          "code": "skills = read_map(0x1238, 56, lambda rows, row: rows[row],",
+          "code": "skills = read_map(live.context_offset(0x1238), 56, lambda rows, row: rows[row],",
           "values": [
             "0x1238"
           ]
         },
         {
           "line": 302,
-          "code": "items = read_map(0x1148, 56, lambda rows, row: rows[row],",
+          "code": "items = read_map(live.context_offset(0x1148), 56, lambda rows, row: rows[row],",
           "values": [
             "0x1148"
           ]
         },
         {
           "line": 314,
-          "code": "levels = read_map(0xE48, 32, lambda rows, row: struct.unpack_from(\"<I\", rows, row)[0],",
+          "code": "levels = read_map(live.context_offset(0xE48), 32, lambda rows, row: struct.unpack_from(\"<I\", rows, row)[0],",
           "values": [
             "0xE48"
           ]
@@ -2619,13 +2709,6 @@
           "code": "if (not skills or root_handle != live.read(0x102B5B10, 8)",
           "values": [
             "0x102B5B10"
-          ]
-        },
-        {
-          "line": 321,
-          "code": "or context != self.pointer(root + 0x430)",
-          "values": [
-            "0x430"
           ]
         },
         {
