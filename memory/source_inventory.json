@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "meaning": "Source constants, not runtime verification",
-  "fingerprint": "6ae10cb86309f9ce057078f68e35e1d9fa4cd567d90dfe58959cc87b19a70d2f",
+  "fingerprint": "d7c366e6132ef987a01b799fcf66e7ea322b23a935d3c3106ae2735531ee6ad5",
   "sources": [
     {
       "path": "engine/src/diagnostics.rs",
@@ -25,7 +25,7 @@
     },
     {
       "path": "memory/source/cube_overlay/build_layout.rs",
-      "sha256": "042c4a0ddddcc7fb4908dfcf1e90ae8e29889b04059e1eef4dfbcbecc6b820f3",
+      "sha256": "b2c20c690cc488520a18cc5c1932c21abea66fda469e3242139794a17a72e49a",
       "constants": [
         {
           "line": 79,
@@ -48,7 +48,7 @@
     },
     {
       "path": "memory/source/cube_overlay/hud.rs",
-      "sha256": "f9faa57ca2eda5f8bc0f8b4c024b3e0561cc97520d79cc0bf78f466a6247789d",
+      "sha256": "f13c82e9b6a0ef99393050ef9289c02cf633b2f6bade44624cd9d6de37f6f6fe",
       "constants": [
         {
           "line": 6,
@@ -255,14 +255,14 @@
         },
         {
           "line": 234,
-          "code": "let map = r.pointer(h.object + 0x4f8)?;",
+          "code": "let map = r.pointer(h.object + r.context_offset(0x4f8))?;",
           "values": [
             "0x4f8"
           ]
         },
         {
           "line": 235,
-          "code": "let player = r.pointer(h.object + 0x590)?;",
+          "code": "let player = r.pointer(h.object + r.context_offset(0x590))?;",
           "values": [
             "0x590"
           ]
@@ -313,14 +313,14 @@
         },
         {
           "line": 254,
-          "code": "|| r.pointer(h.object + 0x4f8)? != map",
+          "code": "|| r.pointer(h.object + r.context_offset(0x4f8))? != map",
           "values": [
             "0x4f8"
           ]
         },
         {
           "line": 255,
-          "code": "|| r.pointer(h.object + 0x590)? != player",
+          "code": "|| r.pointer(h.object + r.context_offset(0x590))? != player",
           "values": [
             "0x590"
           ]
@@ -377,11 +377,11 @@
     },
     {
       "path": "memory/source/cube_overlay/scanner.rs",
-      "sha256": "e8cd225f93c10e4fb79ecb12762d947107f03bef63b7cacfb5141c40b7db5137",
+      "sha256": "48ffe3260bf88bd5686e7d062fdae572f4b3406bc21c221ad61294355c44b46f",
       "constants": [
         {
           "line": 50,
-          "code": "let identity = r.pointer(actor + 0x2728)?;",
+          "code": "let identity = r.pointer(actor + r.context_offset(0x2728))?;",
           "values": [
             "0x2728"
           ]
@@ -395,7 +395,7 @@
         },
         {
           "line": 63,
-          "code": "|| record != r.pointer(identity)? || identity != r.pointer(actor + 0x2728)? {",
+          "code": "|| record != r.pointer(identity)? || identity != r.pointer(actor + r.context_offset(0x2728))? {",
           "values": [
             "0x2728"
           ]
@@ -522,7 +522,7 @@
     },
     {
       "path": "memory/source/engine/build_layout.rs",
-      "sha256": "58d00385197b64f25ea52a1268c7c4d3836c8a319d8ea4acbe2caa60d628d61d",
+      "sha256": "d7a18834b096a1d88538525e58eff28effbe536f894a93d35a6941db02778894",
       "constants": [
         {
           "line": 94,
@@ -794,12 +794,12 @@
     },
     {
       "path": "memory/source/engine/maintenance.rs",
-      "sha256": "6969bb117ad300d7bb03ce43d3992ad340cfc254e8bcfbb18b8bd25bd021cbc5",
+      "sha256": "e04f72297e61445eb3fc1ef9e0f33a155cdf9f45a06758d5d76db8a509ba9bb7",
       "constants": []
     },
     {
       "path": "memory/source/engine/memory.rs",
-      "sha256": "780d3c56b5512455e78cec4e2f9abf9b354f9ae16093955ac0f9376cf75b58a3",
+      "sha256": "d4e8d613867306e78e9c72745a6d1e994ee9effc8d9b52f457f4dac7a0a2153b",
       "constants": [
         {
           "line": 8,
@@ -867,7 +867,7 @@
         },
         {
           "line": 232,
-          "code": "let map = Sparse::read(r, actor + 0x2928, 0x50, 64, 2048)?;",
+          "code": "let map = Sparse::read(r, actor + r.context_offset(0x2928), 0x50, 64, 2048)?;",
           "values": [
             "0x2928",
             "0x50"
@@ -891,7 +891,7 @@
         },
         {
           "line": 278,
-          "code": "let resource = r.pointer(actor + 0x2738)?;",
+          "code": "let resource = r.pointer(actor + r.context_offset(0x2738))?;",
           "values": [
             "0x2738"
           ]
@@ -947,7 +947,7 @@
         },
         {
           "line": 329,
-          "code": "|| resource != r.pointer(actor + 0x2738)?",
+          "code": "|| resource != r.pointer(actor + r.context_offset(0x2738))?",
           "values": [
             "0x2738"
           ]
@@ -997,7 +997,7 @@
         },
         {
           "line": 397,
-          "code": "let identity = r.pointer(actor + 0x2728)?;",
+          "code": "let identity = r.pointer(actor + r.context_offset(0x2728))?;",
           "values": [
             "0x2728"
           ]
@@ -1018,7 +1018,7 @@
         },
         {
           "line": 418,
-          "code": "|| identity != r.pointer(actor + 0x2728)?",
+          "code": "|| identity != r.pointer(actor + r.context_offset(0x2728))?",
           "values": [
             "0x2728"
           ]
@@ -1046,7 +1046,7 @@
         },
         {
           "line": 465,
-          "code": "let npc_pointer = r.pointer(address + 0x2748).ok();",
+          "code": "let npc_pointer = r.pointer(address + r.context_offset(0x2748)).ok();",
           "values": [
             "0x2748"
           ]
@@ -1060,7 +1060,7 @@
         },
         {
           "line": 473,
-          "code": "|| descriptor != r.pointer(address + 0x2748)?",
+          "code": "|| descriptor != r.pointer(address + r.context_offset(0x2748))?",
           "values": [
             "0x2748"
           ]
@@ -1089,7 +1089,7 @@
         },
         {
           "line": 485,
-          "code": "let descriptor = r.pointer(address + 0x2758)?;",
+          "code": "let descriptor = r.pointer(address + r.context_offset(0x2758))?;",
           "values": [
             "0x2758"
           ]
@@ -1103,7 +1103,7 @@
         },
         {
           "line": 491,
-          "code": "|| descriptor != r.pointer(address + 0x2758)?",
+          "code": "|| descriptor != r.pointer(address + r.context_offset(0x2758))?",
           "values": [
             "0x2758"
           ]
@@ -1603,7 +1603,7 @@
     },
     {
       "path": "memory/source/python/vendor/distance_target_memory.py",
-      "sha256": "33b272db9e8af4d1beddd49d78be1aa372863fcfd3e1f9faade74aa76a88ac1a",
+      "sha256": "e2a27cada0a47dd47ac4964fe597a658f65f4f53c26b88841411101abcb667d6",
       "constants": [
         {
           "line": 28,
@@ -1756,7 +1756,7 @@
         },
         {
           "line": 165,
-          "code": "descriptor, = struct.unpack('<Q', read(actor + 0x2748, 8))",
+          "code": "descriptor, = struct.unpack('<Q', read(actor + self.live.context_offset(0x2748), 8))",
           "values": [
             "0x2748"
           ]
@@ -1812,7 +1812,7 @@
         },
         {
           "line": 217,
-          "code": "address = actor + 0x2928",
+          "code": "address = actor + self.live.context_offset(0x2928)",
           "values": [
             "0x2928"
           ]
@@ -1848,7 +1848,7 @@
         },
         {
           "line": 265,
-          "code": "resource = pointer(actor + 0x2738)",
+          "code": "resource = pointer(actor + self.live.context_offset(0x2738))",
           "values": [
             "0x2738"
           ]
@@ -1891,7 +1891,7 @@
         },
         {
           "line": 292,
-          "code": "and header == read(address, 0x54) and resource == pointer(actor + 0x2738)):",
+          "code": "and header == read(address, 0x54) and resource == pointer(actor + self.live.context_offset(0x2738))):",
           "values": [
             "0x54",
             "0x2738"
@@ -1953,11 +1953,11 @@
     },
     {
       "path": "memory/source/python/vendor/hidden_cube_radar/cube_source.py",
-      "sha256": "27c93bccc07dcb39946a8da2b542b2406a5728a1814d4725068b6887a1cf5860",
+      "sha256": "8df82597fce070f6242bd9821ed27e8ded286d540b1f918da2d074c180038d5d",
       "constants": [
         {
           "line": 42,
-          "code": "identity, = struct.unpack('<Q', read(actor + 0x2728, 8))",
+          "code": "identity, = struct.unpack('<Q', read(actor + self.live.context_offset(0x2728), 8))",
           "values": [
             "0x2728"
           ]
@@ -1971,7 +1971,7 @@
         },
         {
           "line": 53,
-          "code": "or read(actor + 0x2728, 8) != struct.pack('<Q', identity)):",
+          "code": "or read(actor + self.live.context_offset(0x2728), 8) != struct.pack('<Q', identity)):",
           "values": [
             "0x2728"
           ]
