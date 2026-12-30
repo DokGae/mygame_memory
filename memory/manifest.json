@@ -9,16 +9,16 @@
   },
   "files": {
     "_monitor_engine.pyd": {
-      "size": 10800640,
-      "sha256": "621d2e4d63e8fdbae5c246112e47c7870e8f2e1a820a70b8966ef8b80abbaf90"
+      "size": 10801152,
+      "sha256": "ee6279b2a133d7ffd95bc7e4305e21523f323b55cd5d0b3e4132dcccaab101bf"
     },
     "build_layouts.json": {
-      "size": 90190,
-      "sha256": "29523c997a1715d2d46fd229123546b272daba14f79b3e6acc1862f42e2d20a5"
+      "size": 107410,
+      "sha256": "9383123b05d8429d1d54a88b9aca46295d56c7d298951e58e8123a35d9445d5d"
     },
     "source_inventory.json": {
       "size": 71443,
-      "sha256": "e6d8eff84de9dfbcf04d51919c1dfb54dc5651e78b5a0d28a0958f50eb763ed4"
+      "sha256": "ef7de40611faeef7c308373f9fd3c669bd33ee2a5945a3ebe9f843452ebd999f"
     },
     "python/ion_navigation/__init__.py": {
       "size": 161,
@@ -42,8 +42,8 @@
     },
     "_cube_tpm.pyd": {
       "size": 1227264,
-      "sha256": "dc9f847c220c5fa5acba1fe63790660f0df9cb505130765fb42ead9698fa4ece"
+      "sha256": "5cf3cbda87924664f2af2679b1f8c8881e22b6a69c257c1af19d535d74e7c46e"
     }
   },
-  "version": "2026.12.23.1"
+  "version": "2026.12.30.1"
 }
